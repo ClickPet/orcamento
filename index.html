@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orçamento · Ensaio fotográfico de pets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   ORÇAMENTO PET · Adobe Portfolio (bloco Embed / código personalizado)
+   Tudo está escopado em #orcamento-pet para não conflitar com o tema.
+   ========================================================== */
+#orcamento-pet, #orcamento-pet * { box-sizing: border-box; }
+#orcamento-pet {
+  --ink: #232323;
+  --ink-soft: #5d5a57;
+  --line: #e4e0dc;
+  --paper: #ffffff;
+  --wash: #f4f2f0;
+  --accent: #b9502d;
+  --accent-deep: #9a3f20;
+  --accent-tint: #f8e9e2;
+  --night: #1f1d1c;
+  font-family: "Montserrat", "Segoe UI", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+  font-size: 16px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 56px 28px 64px;
+  -webkit-font-smoothing: antialiased;
+}
+#orcamento-pet h1, #orcamento-pet h2, #orcamento-pet h3, #orcamento-pet p, #orcamento-pet ul, #orcamento-pet dl, #orcamento-pet dd { margin: 0; padding: 0; }
+#orcamento-pet ul { list-style: none; }
+
+/* ---------- Cabeçalho ---------- */
+#orcamento-pet .op-head { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+#orcamento-pet .op-head h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
+#orcamento-pet .op-head p { margin-top: 18px; font-size: 18px; font-weight: 500; color: var(--ink-soft); }
+#orcamento-pet .op-head p strong { color: var(--ink); font-weight: 700; }
+
+#orcamento-pet .op-title { font-size: clamp(20px, 3vw, 26px); font-weight: 700; color: var(--accent); margin-bottom: 20px; letter-spacing: -0.005em; }
+
+/* ---------- Pacotes ---------- */
+#orcamento-pet .op-packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+#orcamento-pet .op-pack { position: relative; display: block; cursor: pointer; }
+#orcamento-pet .op-pack input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+#orcamento-pet .op-card {
+  height: 100%;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 24px 22px 22px;
+  background: var(--paper);
+  transition: border-color .2s, background-color .2s, transform .2s;
+}
+#orcamento-pet .op-pack:hover .op-card { border-color: #c9c3be; }
+#orcamento-pet .op-pack input:focus-visible + .op-card { outline: 3px solid var(--accent); outline-offset: 3px; }
+#orcamento-pet .op-pack input:checked + .op-card { border-color: var(--accent); background: var(--accent-tint); }
+
+#orcamento-pet .op-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+#orcamento-pet .op-card h3 { font-size: 20px; font-weight: 700; }
+#orcamento-pet .op-radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #b9b3ad; display: grid; place-items: center; flex: none; transition: border-color .2s, background .2s; }
+#orcamento-pet .op-radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #fff; transform: scale(0); transition: transform .2s; }
+#orcamento-pet .op-pack input:checked + .op-card .op-radio { border-color: var(--accent); background: var(--accent); }
+#orcamento-pet .op-pack input:checked + .op-card .op-radio::after { transform: scale(1); }
+
+#orcamento-pet .op-stats { display: grid; gap: 0; }
+#orcamento-pet .op-stat { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+#orcamento-pet .op-pack input:checked + .op-card .op-stat { border-top-color: #ecc9bb; }
+#orcamento-pet .op-stat svg { width: 18px; height: 18px; flex: none; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#orcamento-pet .op-stat dt { color: var(--ink-soft); font-weight: 500; flex: 1; }
+#orcamento-pet .op-stat dd { font-weight: 700; text-align: right; }
+
+/* ---------- Painel "Seu ensaio" ---------- */
+#orcamento-pet .op-summary {
+  margin-top: 20px;
+  background: var(--night);
+  color: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+#orcamento-pet .op-sum-label { font-size: 14px; font-weight: 500; color: #bdb7b2; }
+#orcamento-pet .op-sum-name { font-size: clamp(26px, 4vw, 34px); font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; margin: 4px 0 14px; }
+#orcamento-pet .op-sum-text { color: #d8d3cf; font-size: 15.5px; max-width: 42ch; }
+#orcamento-pet .op-sum-text b { color: #fff; }
+#orcamento-pet .op-btn {
+  display: inline-block; margin-top: 24px;
+  font: inherit; font-weight: 700; font-size: 15px;
+  background: var(--accent); color: #fff; border: 0; border-radius: 999px;
+  padding: 14px 28px; cursor: pointer; text-decoration: none;
+  transition: background .2s, transform .15s;
+}
+#orcamento-pet .op-btn:hover { background: #cc5a35; }
+#orcamento-pet .op-btn:active { transform: scale(.98); }
+#orcamento-pet .op-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* Folha de contato: cada quadro aceso = uma foto editada */
+#orcamento-pet .op-sheet-wrap { }
+#orcamento-pet .op-sheet {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+  padding: 14px; border-radius: 10px; background: #141312; border: 1px solid #353230;
+}
+#orcamento-pet .op-frame {
+  aspect-ratio: 4 / 3; border-radius: 4px; background: #2a2725; border: 1px solid #3a3735;
+  transition: background .35s, border-color .35s, transform .35s;
+  position: relative; overflow: hidden;
+}
+#orcamento-pet .op-frame.on { background: linear-gradient(135deg, #e0825f, #b9502d); border-color: #e0825f; }
+#orcamento-pet .op-frame.on::after {
+  content: ""; position: absolute; left: 14%; right: 14%; bottom: 0; height: 46%;
+  background: rgba(255,255,255,.28); border-radius: 50% 50% 0 0;
+}
+#orcamento-pet .op-sheet-cap { margin-top: 12px; font-size: 14px; color: #bdb7b2; display: flex; justify-content: space-between; gap: 12px; }
+#orcamento-pet .op-sheet-cap b { color: #fff; font-weight: 700; }
+
+/* ---------- Cuidado e adaptação ---------- */
+#orcamento-pet .op-section { margin-top: 72px; }
+#orcamento-pet .op-care { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+#orcamento-pet .op-care-item {
+  border: 1px solid var(--line); border-radius: 14px; background: var(--wash);
+  padding: 0; overflow: hidden;
+}
+#orcamento-pet .op-care-item summary {
+  list-style: none; cursor: pointer; padding: 22px 22px 18px;
+  display: flex; align-items: flex-start; gap: 14px; font-weight: 700; font-size: 17px; line-height: 1.3;
+}
+#orcamento-pet .op-care-item summary::-webkit-details-marker { display: none; }
+#orcamento-pet .op-care-item summary:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 14px; }
+#orcamento-pet .op-ico { width: 42px; height: 42px; border-radius: 50%; background: var(--accent-tint); display: grid; place-items: center; flex: none; }
+#orcamento-pet .op-ico svg { width: 21px; height: 21px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#orcamento-pet .op-care-item .op-chev { margin-left: auto; margin-top: 10px; width: 10px; height: 10px; border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: rotate(45deg); transition: transform .25s; flex: none; }
+#orcamento-pet .op-care-item[open] .op-chev { transform: rotate(-135deg); margin-top: 16px; }
+#orcamento-pet .op-care-item p { padding: 0 22px 24px 78px; color: var(--ink-soft); font-size: 15px; }
+#orcamento-pet .op-care-item[open] { background: var(--paper); border-color: #cfc9c4; }
+
+/* ---------- Informações importantes ---------- */
+#orcamento-pet .op-info { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; border-top: 2px solid var(--ink); }
+#orcamento-pet .op-info li { display: flex; gap: 14px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+#orcamento-pet .op-info svg { width: 22px; height: 22px; flex: none; margin-top: 2px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#orcamento-pet .op-info li b { font-weight: 700; }
+
+/* ---------- Formulário ---------- */
+#orcamento-pet .op-cta { margin-top: 72px; background: var(--accent-tint); border-radius: 20px; padding: 48px 40px 44px; }
+#orcamento-pet .op-cta h2 { font-size: clamp(24px, 4vw, 34px); font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; max-width: 20ch; }
+#orcamento-pet .op-cta > p { margin-top: 12px; color: var(--ink-soft); max-width: 52ch; }
+#orcamento-pet form { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+#orcamento-pet .op-field { display: flex; flex-direction: column; gap: 6px; }
+#orcamento-pet .op-field.full { grid-column: 1 / -1; }
+#orcamento-pet label.op-lbl, #orcamento-pet .op-lbl { font-size: 14px; font-weight: 600; }
+#orcamento-pet .op-lbl small { font-weight: 500; color: var(--ink-soft); }
+#orcamento-pet input[type=text], #orcamento-pet input[type=tel], #orcamento-pet input[type=date],
+#orcamento-pet select, #orcamento-pet textarea {
+  font: inherit; font-size: 15.5px; color: var(--ink); width: 100%;
+  background: #fff; border: 1.5px solid #d9d2cc; border-radius: 10px; padding: 12px 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+#orcamento-pet textarea { min-height: 104px; resize: vertical; }
+#orcamento-pet input:focus, #orcamento-pet select:focus, #orcamento-pet textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(185,80,45,.2); }
+#orcamento-pet .op-invalid { border-color: #c0302a !important; }
+#orcamento-pet .op-error { display: none; color: #b02a24; font-size: 13px; font-weight: 600; }
+#orcamento-pet .op-field.bad .op-error { display: block; }
+
+#orcamento-pet .op-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+#orcamento-pet .op-chip { position: relative; }
+#orcamento-pet .op-chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+#orcamento-pet .op-chip span { display: block; padding: 10px 18px; border-radius: 999px; border: 1.5px solid #d9d2cc; background: #fff; font-weight: 600; font-size: 14.5px; transition: all .2s; }
+#orcamento-pet .op-chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+#orcamento-pet .op-chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+#orcamento-pet .op-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+#orcamento-pet .op-actions .op-btn { margin-top: 0; }
+#orcamento-pet .op-btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+#orcamento-pet .op-btn.ghost:hover { background: var(--ink); color: #fff; }
+#orcamento-pet .op-btn.ghost:focus-visible { outline-color: var(--accent); }
+#orcamento-pet .op-note { grid-column: 1 / -1; font-size: 13.5px; color: var(--ink-soft); }
+
+#orcamento-pet .op-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+  background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px;
+  font-size: 14.5px; font-weight: 600; opacity: 0; pointer-events: none;
+  transition: opacity .25s, transform .25s; z-index: 50; max-width: calc(100% - 32px); text-align: center;
+}
+#orcamento-pet .op-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.op-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 860px) {
+  #orcamento-pet .op-packs, #orcamento-pet .op-care { grid-template-columns: 1fr; }
+  #orcamento-pet .op-summary { grid-template-columns: 1fr; padding: 26px 22px; gap: 26px; }
+  #orcamento-pet .op-info { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  #orcamento-pet { padding: 36px 16px 48px; }
+  #orcamento-pet .op-cta { padding: 32px 20px; border-radius: 16px; }
+  #orcamento-pet form { grid-template-columns: 1fr; }
+  #orcamento-pet .op-care-item p { padding-left: 22px; }
+  #orcamento-pet .op-actions .op-btn { width: 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #orcamento-pet * { transition: none !important; }
+}
+</style>
+</head>
+<body style="margin:0;background:#fff;">
+
+<div id="orcamento-pet">
+
+  <header class="op-head">
+    <h1>Orçamento</h1>
+    <p>Conte sobre o seu pet e eu respondo com um orçamento em até <strong>24 horas</strong>.</p>
+  </header>
+
+  <!-- ===== Pacotes ===== -->
+  <section aria-labelledby="op-t-exp">
+    <h2 class="op-title" id="op-t-exp">Escolha a experiência ideal</h2>
+    <div class="op-packs" role="radiogroup" aria-labelledby="op-t-exp" id="op-packs"></div>
+
+    <div class="op-summary" aria-live="polite">
+      <div>
+        <div class="op-sum-label">Experiência selecionada</div>
+        <div class="op-sum-name" id="op-sum-name"></div>
+        <p class="op-sum-text" id="op-sum-text"></p>
+        <a class="op-btn" href="#op-form" id="op-go">Pedir orçamento deste ensaio</a>
+      </div>
+      <div class="op-sheet-wrap">
+        <div class="op-sheet" id="op-sheet" aria-hidden="true"></div>
+        <div class="op-sheet-cap"><span><b id="op-sheet-n">0</b> fotos editadas</span><span id="op-sheet-d"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Cuidado ===== -->
+  <section class="op-section" aria-labelledby="op-t-care">
+    <h2 class="op-title" id="op-t-care">Cuidado e adaptação em cada sessão</h2>
+    <div class="op-care">
+      <details class="op-care-item" open>
+        <summary>
+          <span class="op-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span>
+          <span>Antes de começar</span><span class="op-chev"></span>
+        </summary>
+        <p>Reservamos um momento de adaptação para que o pet possa se familiarizar gradualmente com o ambiente, os equipamentos e os flashes. Esse processo acontece respeitando o ritmo e os sinais do animal, sem forçar aproximações.</p>
+      </details>
+      <details class="op-care-item" open>
+        <summary>
+          <span class="op-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16.5 5.2a3 3 0 0 1 0 5.6M18 14.8c2 .6 3.2 2.4 3.2 5.2"/></svg></span>
+          <span>Participação dos tutores</span><span class="op-chev"></span>
+        </summary>
+        <p>Em alguns momentos, podemos precisar da ajuda do tutor para tranquilizar, orientar ou chamar a atenção do pet. A colaboração de vocês pode ajudar a tornar a experiência mais confortável.</p>
+      </details>
+      <details class="op-care-item" open>
+        <summary>
+          <span class="op-ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+          <span>Bem-estar em primeiro lugar</span><span class="op-chev"></span>
+        </summary>
+        <p>Os tempos indicados são estimativas e podem variar conforme o comportamento e a disposição do pet. A sessão pode ser pausada ou adaptada sempre que necessário. O bem-estar do animal será sempre a prioridade.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== Informações ===== -->
+  <section class="op-section" aria-labelledby="op-t-info">
+    <h2 class="op-title" id="op-t-info">Informações importantes</h2>
+    <ul class="op-info">
+      <li><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Ensaios realizados em <b>Fortaleza</b>, em local combinado previamente.</span></li>
+      <li><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6M8.5 8.5h.01"/></svg><span>Entrega digital, em alta resolução, por <b>galeria online</b>.</span></li>
+      <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Prazo de entrega: até <b>7 dias úteis</b> após a sessão.</span></li>
+      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-.9-1.7-1.3-3-1.3-1.7 0-3 .8-3 2s1.2 1.7 3 2 3 .8 3 2-1.300 2-3 2c-1.400 0-2.500-.5-3-1.400"/></svg><span>Reserva mediante <b>sinal de 30%</b> do pacote; o restante é pago até o dia do ensaio.</span></li>
+      <li style="grid-column: 1 / -1;"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Fotografias adicionais podem ser adquiridas à parte, mediante consulta.</span></li>
+    </ul>
+  </section>
+
+  <!-- ===== Formulário ===== -->
+  <section class="op-cta" id="op-form" aria-labelledby="op-t-cta">
+    <h2 id="op-t-cta">Vamos criar lembranças especiais do seu melhor amigo?</h2>
+    <p>Preencha os dados abaixo e envie pelo WhatsApp ou por e-mail. Respondo com o orçamento em até 24 horas.</p>
+
+    <form novalidate id="op-f">
+      <div class="op-field full">
+        <span class="op-lbl" id="op-l-pack">Experiência</span>
+        <div class="op-chips" role="radiogroup" aria-labelledby="op-l-pack" id="op-chips"></div>
+      </div>
+
+      <div class="op-field" id="fd-tutor">
+        <label class="op-lbl" for="f-tutor">Seu nome</label>
+        <input type="text" id="f-tutor" autocomplete="name" placeholder="Como posso te chamar?">
+        <span class="op-error">Informe o seu nome.</span>
+      </div>
+      <div class="op-field">
+        <label class="op-lbl" for="f-tel">WhatsApp <small>(opcional)</small></label>
+        <input type="tel" id="f-tel" autocomplete="tel" placeholder="(85) 90000-0000">
+      </div>
+
+      <div class="op-field" id="fd-pet">
+        <label class="op-lbl" for="f-pet">Nome do pet</label>
+        <input type="text" id="f-pet" placeholder="Ex.: Thor">
+        <span class="op-error">Informe o nome do pet.</span>
+      </div>
+      <div class="op-field">
+        <label class="op-lbl" for="f-raca">Espécie e raça</label>
+        <input type="text" id="f-raca" placeholder="Ex.: cachorro, golden retriever">
+      </div>
+
+      <div class="op-field">
+        <label class="op-lbl" for="f-qtd">Quantidade de pets</label>
+        <select id="f-qtd">
+          <option>1</option><option>2</option><option>3</option><option>4</option><option>Mais de 4</option>
+        </select>
+      </div>
+      <div class="op-field">
+        <label class="op-lbl" for="f-data">Data desejada <small>(opcional)</small></label>
+        <input type="date" id="f-data">
+      </div>
+
+      <div class="op-field full">
+        <label class="op-lbl" for="f-msg">Conte sobre o seu pet <small>(personalidade, medos, o que ele ama)</small></label>
+        <textarea id="f-msg" placeholder="Ele é calmo ou agitado? Tem medo de barulho? Quais são as brincadeiras favoritas?"></textarea>
+      </div>
+
+      <div class="op-actions">
+        <button type="button" class="op-btn" id="b-wa">Enviar pelo WhatsApp</button>
+        <button type="button" class="op-btn ghost" id="b-mail">Enviar por e-mail</button>
+        <button type="button" class="op-btn ghost" id="b-copy">Copiar mensagem</button>
+      </div>
+      <p class="op-note">Ao enviar, o seu aplicativo abre com a mensagem pronta. Nada é armazenado nesta página.</p>
+    </form>
+  </section>
+
+  <div class="op-toast" id="op-toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function () {
+  /* ======================================================
+     CONFIGURAÇÃO: preencha com os seus dados de contato
+     ====================================================== */
+  var CONFIG = {
+    whatsapp: "",   // só números, com DDI+DDD. Ex.: "5585988841530"
+    email: ""       // Ex.: "clickpetce@gmail.com"
+  };
+
+  var PACKS = [
+    { id: "mini", name: "Mini ensaio", dur: "30 minutos de ensaio", durShort: "30 min", pets: "1", scenes: "1", photos: 3, delivery: "7 dias",
+      text: "Ideal para registrar o seu pet em um cenário, com **3 fotos editadas** e uma sessão tranquila de **30 minutos**." },
+    { id: "essencial", name: "Essencial", dur: "45 minutos de ensaio", durShort: "45 min", pets: "2", scenes: "2", photos: 8, delivery: "7 dias",
+      text: "Até **2 pets** em **2 cenários** diferentes, com **8 fotos editadas** e **45 minutos** de ensaio." },
+    { id: "completo", name: "Completo", dur: "1 hora e 30 minutos de ensaio", durShort: "1h30", pets: "até 4", scenes: "até 3", photos: 15, delivery: "10 dias",
+      text: "A experiência mais ampla: **até 4 pets**, **até 3 cenários**, **15 fotos editadas** e **1h30** de ensaio." }
+  ];
+  var MAX_PHOTOS = 15;
+
+  var ICONS = {
+    dur:  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    pets: '<svg viewBox="0 0 24 24"><circle cx="6.500" cy="10" r="1.800"/><circle cx="10" cy="6" r="1.800"/><circle cx="14" cy="6" r="1.800"/><circle cx="17.500" cy="10" r="1.800"/><path d="M12 12.500c-3 0-5 2.200-5 4.200 0 1.600 1.300 2.300 2.600 2.300 1 0 1.600-.4 2.400-.4s1.400.4 2.400.4c1.300 0 2.600-.7 2.600-2.300 0-2-2-4.200-5-4.200z"/></svg>',
+    scene:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>',
+    photo:'<svg viewBox="0 0 24 24"><path d="M4 8h3l1.500-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>',
+    cal:  '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
+  };
+
+  var $ = function (s) { return document.querySelector(s); };
+  var current = PACKS[0];
+
+  function fmt(t) { return t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
+
+  /* ---------- Cartões ---------- */
+  var packsEl = $("#op-packs");
+  PACKS.forEach(function (p, i) {
+    var row = function (ico, label, val) {
+      return '<div class="op-stat">' + ICONS[ico] + '<dt>' + label + '</dt><dd>' + val + '</dd></div>';
+    };
+    var el = document.createElement("label");
+    el.className = "op-pack";
+    el.innerHTML =
+      '<input type="radio" name="op-pack" value="' + p.id + '"' + (i === 0 ? " checked" : "") + '>' +
+      '<div class="op-card">' +
+        '<div class="op-card-top"><h3>' + p.name + '</h3><span class="op-radio"></span></div>' +
+        '<dl class="op-stats">' +
+          row("dur", "Duração", p.dur) +
+          row("pets", "Pets", p.pets) +
+          row("scene", "Cenários/fundos", p.scenes) +
+          row("photo", "Fotos editadas", p.photos) +
+          row("cal", "Entrega", p.delivery) +
+        '</dl>' +
+      '</div>';
+    packsEl.appendChild(el);
+  });
+
+  /* ---------- Folha de contato ---------- */
+  var sheet = $("#op-sheet");
+  for (var i = 0; i < MAX_PHOTOS; i++) {
+    var f = document.createElement("div");
+    f.className = "op-frame";
+    sheet.appendChild(f);
+  }
+
+  /* ---------- Chips do formulário ---------- */
+  var chips = $("#op-chips");
+  PACKS.forEach(function (p, i) {
+    var c = document.createElement("label");
+    c.className = "op-chip";
+    c.innerHTML = '<input type="radio" name="f-pack" value="' + p.id + '"' + (i === 0 ? " checked" : "") + '><span>' + p.name + '</span>';
+    chips.appendChild(c);
+  });
+
+  /* ---------- Seleção ---------- */
+  function select(id, fromChips) {
+    current = PACKS.filter(function (p) { return p.id === id; })[0];
+    $("#op-sum-name").textContent = current.name;
+    $("#op-sum-text").innerHTML = fmt(current.text);
+    $("#op-sheet-n").textContent = current.photos;
+    $("#op-sheet-d").textContent = current.durShort + " · entrega em " + current.delivery;
+    Array.prototype.forEach.call(sheet.children, function (fr, k) {
+      fr.style.transitionDelay = (k * 28) + "ms";
+      fr.classList.toggle("on", k < current.photos);
+    });
+    document.querySelectorAll('input[name="op-pack"]').forEach(function (r) { r.checked = r.value === id; });
+    document.querySelectorAll('input[name="f-pack"]').forEach(function (r) { r.checked = r.value === id; });
+  }
+  document.querySelectorAll('input[name="op-pack"], input[name="f-pack"]').forEach(function (r) {
+    r.addEventListener("change", function () { select(r.value); });
+  });
+  select(PACKS[0].id);
+
+  /* ---------- Rolagem suave até o formulário ---------- */
+  $("#op-go").addEventListener("click", function (e) {
+    e.preventDefault();
+    $("#op-form").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    setTimeout(function () { $("#f-tutor").focus({ preventScroll: true }); }, 450);
+  });
+
+  /* ---------- Mensagem ---------- */
+  function toast(msg) {
+    var t = $("#op-toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("show"); }, 3200);
+  }
+
+  function valid() {
+    var ok = true;
+    [["f-tutor", "fd-tutor"], ["f-pet", "fd-pet"]].forEach(function (pair) {
+      var inp = document.getElementById(pair[0]), box = document.getElementById(pair[1]);
+      var bad = !inp.value.trim();
+      box.classList.toggle("bad", bad);
+      inp.classList.toggle("op-invalid", bad);
+      if (bad && ok) { inp.focus(); }
+      if (bad) ok = false;
+    });
+    return ok;
+  }
+  ["f-tutor", "f-pet"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", function () {
+      this.classList.remove("op-invalid");
+      this.parentNode.classList.remove("bad");
+    });
+  });
+
+  function buildMessage() {
+    var p = current;
+    var d = $("#f-data").value;
+    if (d) { var s = d.split("-"); d = s[2] + "/" + s[1] + "/" + s[0]; }
+    var lines = [
+      "Olá! Vim pelo seu site e gostaria de um orçamento para um ensaio de pet.",
+      "",
+      "Experiência: " + p.name + " (" + p.dur.replace(" de ensaio", "") + ", " + p.pets + " pet(s), " + p.scenes + " cenário(s), " + p.photos + " fotos editadas)",
+      "Meu nome: " + $("#f-tutor").value.trim(),
+      "Nome do pet: " + $("#f-pet").value.trim()
+    ];
+    if ($("#f-raca").value.trim()) lines.push("Espécie e raça: " + $("#f-raca").value.trim());
+    lines.push("Quantidade de pets: " + $("#f-qtd").value);
+    if (d) lines.push("Data desejada: " + d);
+    if ($("#f-tel").value.trim()) lines.push("Meu WhatsApp: " + $("#f-tel").value.trim());
+    if ($("#f-msg").value.trim()) { lines.push(""); lines.push("Sobre o meu pet: " + $("#f-msg").value.trim()); }
+    return lines.join("\n");
+  }
+
+  function open(url) { window.open(url, "_blank", "noopener"); }
+
+  $("#b-wa").addEventListener("click", function () {
+    if (!valid()) return;
+    var msg = buildMessage();
+    if (!CONFIG.whatsapp) { copy(msg, "Número de WhatsApp não configurado. A mensagem foi copiada."); return; }
+    open("https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(msg));
+  });
+  $("#b-mail").addEventListener("click", function () {
+    if (!valid()) return;
+    var msg = buildMessage();
+    if (!CONFIG.email) { copy(msg, "E-mail não configurado. A mensagem foi copiada."); return; }
+    open("mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Orçamento · " + current.name) + "&body=" + encodeURIComponent(msg));
+  });
+  $("#b-copy").addEventListener("click", function () {
+    if (!valid()) return;
+    copy(buildMessage(), "Mensagem copiada.");
+  });
+
+  function copy(text, okMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast(okMsg); } catch (e) { toast("Não foi possível copiar. Selecione o texto manualmente."); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+    } else { fallback(); }
+  }
+})();
+</script>
+</body>
+</html>
