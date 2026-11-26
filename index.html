@@ -342,16 +342,16 @@
      CONFIGURAÇÃO: preencha com os seus dados de contato
      ====================================================== */
   var CONFIG = {
-    whatsapp: "5585988841530",   // só números, com DDI+DDD. Ex.: "5585988841530"
-    email: "clickpetce@gmail.com"       // Ex.: "clickpetce@gmail.com"
+    whatsapp: "",   // só números, com DDI+DDD. Ex.: "5585988841530"
+    email: ""       // Ex.: "clickpetce@gmail.com"
   };
 
   var PACKS = [
-    { id: "mini", name: "Mini ensaio", dur: "30 minutos de ensaio", durShort: "30 min", pets: "1", scenes: "1", photos: 3, delivery: "7 dias",
+    { id: "mini", name: "Mini ensaio", price: "R$ 119,90", dur: "30 minutos de ensaio", durShort: "30 min", pets: "1", scenes: "1", photos: 3, delivery: "7 dias",
       text: "Ideal para registrar o seu pet em um cenário, com **3 fotos editadas** e uma sessão tranquila de **30 minutos**." },
-    { id: "essencial", name: "Essencial", dur: "45 minutos de ensaio", durShort: "45 min", pets: "2", scenes: "2", photos: 8, delivery: "7 dias",
+    { id: "essencial", name: "Essencial", price: "R$ 199,00", dur: "45 minutos de ensaio", durShort: "45 min", pets: "2", scenes: "2", photos: 8, delivery: "7 dias",
       text: "Até **2 pets** em **2 cenários** diferentes, com **8 fotos editadas** e **45 minutos** de ensaio." },
-    { id: "completo", name: "Completo", dur: "1 hora e 30 minutos de ensaio", durShort: "1h30", pets: "até 4", scenes: "até 3", photos: 15, delivery: "10 dias",
+    { id: "completo", name: "Completo", price: "R$ 275,00", dur: "1 hora e 30 minutos de ensaio", durShort: "1h30", pets: "até 4", scenes: "até 3", photos: 15, delivery: "10 dias",
       text: "A experiência mais ampla: **até 4 pets**, **até 3 cenários**, **15 fotos editadas** e **1h30** de ensaio." }
   ];
   var MAX_PHOTOS = 15;
@@ -387,6 +387,7 @@
           row("scene", "Cenários/fundos", p.scenes) +
           row("photo", "Fotos editadas", p.photos) +
           row("cal", "Entrega", p.delivery) +
+          row("cal", "Investimento", p.price) +
         '</dl>' +
       '</div>';
     packsEl.appendChild(el);
@@ -413,7 +414,7 @@
   function select(id, fromChips) {
     current = PACKS.filter(function (p) { return p.id === id; })[0];
     $("#op-sum-name").textContent = current.name;
-    $("#op-sum-text").innerHTML = fmt(current.text);
+    $("#op-sum-text").innerHTML = fmt(current.text) + '<br><br><b>Investimento: ' + current.price + '</b>';
     $("#op-sheet-n").textContent = current.photos;
     $("#op-sheet-d").textContent = current.durShort + " · entrega em " + current.delivery;
     Array.prototype.forEach.call(sheet.children, function (fr, k) {
@@ -471,6 +472,7 @@
       "Olá! Vim pelo seu site e gostaria de um orçamento para um ensaio de pet.",
       "",
       "Experiência: " + p.name + " (" + p.dur.replace(" de ensaio", "") + ", " + p.pets + " pet(s), " + p.scenes + " cenário(s), " + p.photos + " fotos editadas)",
+      "Investimento: " + p.price,
       "Meu nome: " + $("#f-tutor").value.trim(),
       "Nome do pet: " + $("#f-pet").value.trim()
     ];
